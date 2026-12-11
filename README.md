@@ -1,34 +1,54 @@
 # Anthropic (ANT) Valuation & AI Bubble Stress-Test Case Study
 
-An institutional equity valuation and financial stress-test analyzing **Anthropic's (~$1.6T) post-IPO valuation** through two targeted head-to-head matchups: **Anthropic vs. SpaceX (xAI / Superintelligence)** and **Anthropic vs. Alphabet (Google Cloud)**.
+An institutional equity valuation and financial stress-test analyzing **Anthropic's post-IPO valuation** ($1,610.0B reference market cap / $1,097.2B at $83.00 Form 424B4 IPO) through two targeted head-to-head matchups: **Anthropic vs. SpaceX (xAI / Superintelligence)** and **Anthropic vs. Alphabet (Google Cloud)**.
 
 ---
 
-## Executive Thesis
-Anthropic has built the strongest pure-play AI demand engine on the public markets—outclassing SpaceX's AI unit on revenue scale and demand quality—but its **~44x trailing sales** (~20x annualized run-rate) valuation prices in hyperscaler-level margins that it cannot reach while renting compute. If enterprise AI growth decelerates, **fixed compute operating leverage** ($900B+ in contractual purchase commitments and leases) creates severe equity downside relative to vertically integrated incumbents like Alphabet.
+## Executive Findings
+* **Pure-Play AI Velocity (Duel 1):** Anthropic leads pure-play AI monetization with **$16.96B Q3 2026 revenue** (+1,126.9% YoY, 79% consumption-based) and **$35.28B LTM revenue** vs. SpaceX Superintelligence's **$7.56B Q3 revenue** (+829.9% YoY, $11.86B LTM), while spending **56.6%** of 9M 2026 revenue on compute OpEx ($18.81B) vs. SpaceX SI's **365.6%** on-balance-sheet capex ($40.00B).
+* **Unit Economics & SAFE Normalization (Duel 2):** Stripping **$94.32B** in 9M 2026 non-cash SAFE/convertible fair-value losses reveals Anthropic operating at **-3.3% Q3 operating margin** and **-3.8% revenue-weighted 9M operating margin**—still **39.5 percentage points** behind Google Cloud's **+36.2% Q3 operating margin** (+35.1% 9M) backed by custom TPUs and Alphabet's **$157.0B** TTM operating income and **+$140.0B** net cash shield.
+* **Pro-Forma Capitalization & Compute Overhang ($451.6B Pre-2030):** Post-IPO net cash stands at **$236.65B** ($131.85B pre-IPO cash & ST investments + $104.80B net IPO proceeds, with $130.50B Sep 30 convertible notes 100% converted to equity and $0.00B residual debt). While cash covers the **$42.75B** non-cancelable floor (Q4'26–2030), adding **$408.85B** in analyst-estimated uncommenced lease phasing pushes pre-2030 commitments to **145.5% of 2030 revenue** under a decaying Bear slowdown (`20%/12%/8%/5%`).
+* **DCF Valuation Verdict:** At **$121.79/sh** (**20.2x EV / Q3 Annualized Run-Rate**) vs. **$83.00 IPO** (**12.7x**), a live 2027–2030 DCF (10.0% WACC, 3.5% terminal growth, 28.0% terminal operating margin) implies **$53.95/sh** ($476.6B EV + $236.6B net cash)—requiring sustained Bull-case growth (`75%/55%/40%/30%`) to justify current levels.
 
 ---
 
-## Analytical Structure (Two Separate Duels, One Verdict)
+## Key Visuals
 
-| Matchup | Core Question Tested | Key Metric Focus |
-| :--- | :--- | :--- |
-| **Duel 1: Anthropic vs. SpaceX (xAI / SI)** | Who built the higher-quality pure-play AI revenue engine among the 2026 mega-IPOs? | AI revenue scale ($17.0B vs. $7.6B Q3), direct model demand vs. neocloud GPU leasing, and 2027 90-day lease cancellation exposure |
-| **Duel 2: Anthropic vs. Alphabet (Google Cloud)** | Can a standalone AI lab match a full-stack hyperscaler's unit economics and survive an AI downturn? | Operating margin gap (-3% ANT vs. +35.6% Google Cloud), custom silicon/infra ownership, and balance-sheet durability |
+### Duel 1: Pure-Play AI Revenue vs. Capital Intensity
+![Duel 1 Revenue vs Capital](report/charts/duel1_revenue_vs_capital.png)
 
----
+### Duel 2: Operating Margin Trajectory & SAFE Fair-Value Bridge
+![Duel 2 Margin Bridge](report/charts/duel2_margin_bridge.png)
 
-## Repository Blueprint
-* `PROJECT.md` — Full project specification, SEC EDGAR data sources, 4-tab financial model architecture, and analytical guardrails.
-* `data/` *(planned)* — Audited SEC filing extracts (Anthropic S-1, SpaceX S-1/10-Q, Alphabet 10-Q) and DuckDB/Python ingestion scripts.
-* `model/` *(planned)* — Deterministic 4-tab Excel workbook (Control Inputs, Duel 1, Duel 2 Margin/Compute Stress Test, Reverse DCF & Sensitivity Heatmap).
-* `report/` *(planned)* — 3–5 page Institutional Equity Research Memo (PDF).
+### 2027–2030 Compute Overhang Stress Test (Decaying Growth)
+![Compute Overhang Stress Test](report/charts/compute_overhang_stress_test.png)
 
 ---
 
-## Methodology & Stack
-* **Data Sources:** Primary SEC EDGAR filings only (Form S-1, Form 10-Q footnotes).
-* **Pipeline & Modeling:** Python, DuckDB (SQL-first ingestion and reconciliation), and Excel (deterministic financial modeling & scenario sensitivity).
+## Deliverables & Repository Structure
+* **[Financial Model (Excel)](model/anthropic_valuation_stress_test.xlsx)** — 4-tab, 285-formula relational workbook (`1_Control_Inputs`, `2_Duel_1_ANT_vs_SPCX`, `3_Duel_2_Stress_Test`, `4_Valuation_Scorecard`) with LibreOffice-cached values (`0` uncached `None`s, `0` errors), Pro-Forma Debt/Share Bridge, WACC-based 2027–2030 DCF, EV/NTM sensitivity, and 4/4 non-tautological SEC tie-out checks.
+* **[Institutional Research Thesis (PDF)](report/anthropic_valuation_stress_test_memo.pdf)** — 5-page equity research memo with primary SEC EDGAR audit trail.
+* **Notebooks (`notebooks/`):**
+  * `01_sec_edgar_ingestion.ipynb` — SEC EDGAR HTML/XBRL ingestion for ANT, SPCX, and GOOGL.
+  * `02_sec_footnote_extraction.ipynb` — Footnote parsing & DuckDB database construction (`data/processed/{ant,xai,google}.db`).
+  * `03_duel_analysis_and_stress_test.ipynb` — Duel 1 & 2 metrics, decaying stress test, DCF sensitivity, and chart generation.
+  * `04_excel_model_builder.ipynb` — Programmatic Excel model construction + LibreOffice recalculation.
+  * `05_institutional_memo_pdf.ipynb` — ReportLab PDF thesis builder & page-render verification.
+* **Data (`data/`):** Audited SEC footnote extracts (`data/raw/*.csv`), 7-quarter master panel (`data/processed/duel_master_quarterly.csv`), stress-test outputs (`data/processed/ant_compute_stress_test.csv`), and DuckDB databases (`data/processed/*.db`).
+
+---
+
+## Verification & Testing
+Run the automated SEC reconciliation and Excel cached-value audit suite:
+```bash
+pytest -v
+```
+`tests/test_reconciliation.py` verifies:
+1. Quarterly-to-9M and LTM revenue/operating-income sums (`duel_master_quarterly.csv`).
+2. SAFE/convertible fair-value adjustment reconciliation against GAAP Net Income.
+3. Exact **$451.600B** pre-2030 compute commitment tie-out (`$42.751B` non-cancelable floor + `$408.849B` analyst-estimated uncommenced phasing).
+4. Zero `None` cached formula cells and zero `#REF!`/`#DIV/0!`/`#VALUE!`/`#NAME?` errors in `model/anthropic_valuation_stress_test.xlsx`.
+5. Revenue-weighted 9M 2026 operating margins (`-3.79%` ANT, `-30.12%` SPCX SI) and 4/4 `PASS` SEC tie-out checks.
 
 ---
 
