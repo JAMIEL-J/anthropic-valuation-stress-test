@@ -8,7 +8,7 @@ An institutional equity valuation and financial stress-test analyzing **Anthropi
 * **Pure-Play AI Velocity (Duel 1):** Anthropic leads pure-play AI monetization with **$16.96B Q3 2026 revenue** (+1,126.9% YoY, 79% consumption-based) and **$35.28B LTM revenue** vs. SpaceX Superintelligence's **$7.56B Q3 revenue** (+829.9% YoY, $11.86B LTM), while spending **56.6%** of 9M 2026 revenue on compute OpEx ($18.81B) vs. SpaceX SI's **365.6%** on-balance-sheet capex ($40.00B).
 * **Unit Economics & SAFE Normalization (Duel 2):** Stripping **$94.32B** in 9M 2026 non-cash SAFE/convertible fair-value losses reveals Anthropic operating at **-3.3% Q3 operating margin** and **-3.8% revenue-weighted 9M operating margin**—still **39.5 percentage points** behind Google Cloud's **+36.2% Q3 operating margin** (+35.1% 9M) backed by custom TPUs and Alphabet's **$157.0B** TTM operating income and **+$140.0B** net cash shield.
 * **Pro-Forma Capitalization & Compute Overhang ($451.6B Pre-2030):** Post-IPO net cash stands at **$236.65B** ($131.85B pre-IPO cash & ST investments + $104.80B net IPO proceeds, with $130.50B Sep 30 convertible notes 100% converted to equity and $0.00B residual debt). While cash covers the **$42.75B** non-cancelable floor (Q4'26–2030), adding **$408.85B** in analyst-estimated uncommenced lease phasing pushes pre-2030 commitments to **145.5% of 2030 revenue** under a decaying Bear slowdown (`20%/12%/8%/5%`).
-* **DCF Valuation Verdict:** At **$121.79/sh** (**20.2x EV / Q3 Annualized Run-Rate**) vs. **$83.00 IPO** (**12.7x**), a live 2027–2030 DCF (10.0% WACC, 3.5% terminal growth, 28.0% terminal operating margin) implies **$53.95/sh** ($476.6B EV + $236.6B net cash)—requiring sustained Bull-case growth (`75%/55%/40%/30%`) to justify current levels.
+* **DCF Valuation Verdict:** At **$121.79/sh** (**20.2x EV / Q3 Annualized Run-Rate**) vs. **$83.00 IPO** (**12.7x**), a live 2027–2030 DCF (10.0% WACC, 3.5% terminal growth, 28.0% terminal operating margin) implies **$53.95/sh** ($476.6B EV + $236.6B net cash)—while a **Reverse DCF** shows that justifying **$121.79/sh** at 28.0% terminal margin requires **$575.4B in 2030E revenue** (**70.7% 4-year CAGR**).
 
 ---
 
@@ -26,7 +26,7 @@ An institutional equity valuation and financial stress-test analyzing **Anthropi
 ---
 
 ## Deliverables & Repository Structure
-* **[Financial Model (Excel)](model/anthropic_valuation_stress_test.xlsx)** — 4-tab, 285-formula relational workbook (`1_Control_Inputs`, `2_Duel_1_ANT_vs_SPCX`, `3_Duel_2_Stress_Test`, `4_Valuation_Scorecard`) with LibreOffice-cached values (`0` uncached `None`s, `0` errors), Pro-Forma Debt/Share Bridge, WACC-based 2027–2030 DCF, EV/NTM sensitivity, and 4/4 non-tautological SEC tie-out checks.
+* **[Financial Model (Excel)](model/anthropic_valuation_stress_test.xlsx)** — 4-tab, 299-formula relational workbook (`1_Control_Inputs`, `2_Duel_1_ANT_vs_SPCX`, `3_Duel_2_Stress_Test`, `4_Valuation_Scorecard`) with LibreOffice-cached values (`0` uncached `None`s, `0` errors), Pro-Forma Debt/Share Bridge, WACC-based 2027–2030 Forward & Reverse DCF, EV/NTM sensitivity, 4-Pillar Executive Scorecard, and 4/4 non-tautological SEC tie-out checks.
 * **[Institutional Research Thesis (PDF)](report/anthropic_valuation_stress_test_memo.pdf)** — 5-page equity research memo with primary SEC EDGAR audit trail.
 * **Notebooks (`notebooks/`):**
   * `01_sec_edgar_ingestion.ipynb` — SEC EDGAR HTML/XBRL ingestion for ANT, SPCX, and GOOGL.

@@ -60,9 +60,15 @@ def test_safe_fair_value_reconciles_net_income_to_operating_income():
     op_inc_9m = sum(float(r["ant_opinc_bn"]) for r in q26)
 
     ex_safe_9m = net_inc_9m - safe_fv_9m
+    # Exact Form 424B4 tie-out:
+    # 9M GAAP Net Loss (-$104.039B) - SAFE/Convertible FV Mark (-$94.324B) = -$9.715B Ex-SAFE Net Loss.
+    # The -$8.455B residual vs. Operating Loss (-$1.260B) reflects other non-operating items,
+    # interest expense on pre-IPO convertible notes, and income tax provisions.
+    non_op_residual = ex_safe_9m - op_inc_9m
     assert net_inc_9m == pytest.approx(-104.039, abs=1e-3)
     assert safe_fv_9m == pytest.approx(-94.324, abs=1e-3)
-    assert abs(ex_safe_9m - op_inc_9m) < 10.0
+    assert ex_safe_9m == pytest.approx(-9.715, abs=1e-3)
+    assert non_op_residual == pytest.approx(-8.455, abs=1e-3)
 
 
 def test_pre_2030_commitments_tie_to_sec_424b4_anchor():
@@ -108,16 +114,25 @@ def test_excel_cached_values_populated_and_error_free():
     assert not error_cells, f"Excel formula errors found: {error_cells[:10]}"
 
 
-def test_excel_revenue_weighted_margins_and_sec_audit_checks():
+def test_excel_revenue_weighted_margins_scorecard_reverse_dcf_and_audit_checks():
     wb_values = openpyxl.load_workbook(EXCEL_MODEL, data_only=True)
 
     ws_d1 = wb_values["2_Duel_1_ANT_vs_SPCX"]
-    ant_9m_margin = ws_d1["B21"].value
-    si_9m_margin = ws_d1["C21"].value
-    assert ant_9m_margin == pytest.approx(-1.260 / 33.242, abs=1e-4)
-    assert si_9m_margin == pytest.approx(-3.295 / 10.939, abs=1e-4)
+    assert ws_d1["B21"].value == pytest.approx(-1.260 / 33.242, abs=1e-4)
+    assert ws_d1["C21"].value == pytest.approx(-3.295 / 10.939, abs=1e-4)
 
     ws_sc = wb_values["4_Valuation_Scorecard"]
-    for row in range(36, 40):
+    # Reverse DCF Implied 2030E Revenue & CAGR + TV Share checks
+    assert ws_sc["B21"].value == pytest.approx(1.0226, abs=1e-3)
+    assert ws_sc["B22"].value == pytest.approx(575.35, abs=0.5)
+    assert ws_sc["B23"].value == pytest.approx(0.7066, abs=1e-3)
+
+    # Restored 4-Pillar Scorecard populated
+    for row in range(39, 43):
+        for col in range(1, 5):
+            assert ws_sc.cell(row, col).value, f"Missing scorecard cell R{row}C{col}"
+
+    # Part E: All 4 non-tautological SEC audit checks PASS
+    for row in range(46, 50):
         status = ws_sc.cell(row, 4).value
         assert status == "PASS", f"Audit check row {row} failed with status={status}"
